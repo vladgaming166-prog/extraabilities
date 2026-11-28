@@ -1,0 +1,25 @@
+{
+	"required": true,
+	"package": "com.extraabilities.client.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"client": [
+		"MinecraftScreenMixin",
+		"PackRepositoryMixin",
+		"OptionInstanceMixin",
+		"OptionsLoadMixin",
+		"ServerListMixin",
+		"ConnectScreenMixin",
+		"LoadingOverlayMixin",
+		"GuiMotionBlurMixin",
+		"ParticleEngineMixin",
+		"EntityRenderDispatcherMixin",
+		"BlockEntityRenderDispatcherMixin",
+		"AnimationStateMixin",
+		"DownloadedPackSourceMixin",
+		"JoinScreenAccess",
+		"OptionsScreenAccess"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

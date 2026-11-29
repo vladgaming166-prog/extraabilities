@@ -1,0 +1,26 @@
+{
+	"schemaVersion": 1,
+	"id": "extraabilities",
+	"version": "${version}",
+	"name": "ExtraAbilities",
+	"description": "Client-side PvP interface, fixed servers, forced resource pack, and real performance controls.",
+	"authors": ["ExtraAbilities"],
+	"contact": {},
+	"license": "MIT",
+	"icon": "assets/extraabilities/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"com.extraabilities.client.ExtraAbilitiesClient"
+		]
+	},
+	"mixins": [
+		"extraabilities.client.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}

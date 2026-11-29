@@ -1,0 +1,28 @@
+{
+	"required": true,
+	"package": "com.extraabilities.client.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"client": [
+		"MinecraftScreenMixin",
+		"PackRepositoryMixin",
+		"OptionInstanceMixin",
+		"OptionsLoadMixin",
+		"ServerListMixin",
+		"GuiMotionBlurMixin",
+		"ParticleEngineMixin",
+		"EntityRenderDispatcherMixin",
+		"BlockEntityRenderDispatcherMixin",
+		"AnimationStateMixin",
+		"TitleScreenMixin",
+		"JoinMultiplayerScreenMixin",
+		"OptionsScreenMixin",
+		"PauseScreenMixin",
+		"GuiExtrasMixin",
+		"ScreenEffectMixin",
+		"GameRendererFovMixin",
+		"LightTextureMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

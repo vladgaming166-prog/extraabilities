@@ -16,7 +16,11 @@
 		"TitleScreenMixin",
 		"JoinMultiplayerScreenMixin",
 		"OptionsScreenMixin",
-		"PauseScreenMixin"
+		"PauseScreenMixin",
+		"GuiExtrasMixin",
+		"ScreenEffectMixin",
+		"GameRendererFovMixin",
+		"LightTextureMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

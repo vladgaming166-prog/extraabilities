@@ -7,7 +7,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import com.extraabilities.client.screen.TrollMenuScreen;
+import com.extraabilities.client.screen.ExtraMenuScreen;
 import com.extraabilities.client.ui.HiddenButtons;
 import com.extraabilities.client.ui.MenuAligner;
 
@@ -32,6 +32,6 @@ public abstract class JoinMultiplayerScreenMixin extends Screen {
 			}
 		}
 		MenuAligner.alignMultiplayer(this);
-		this.addRenderableWidget(Button.builder(Component.literal("???"), button -> this.minecraft.setScreen(new TrollMenuScreen(this))).bounds(this.width - 44, 6, 20, 20).build());
+		this.addRenderableWidget(Button.builder(Component.literal("EA"), button -> this.minecraft.setScreen(new ExtraMenuScreen(this))).bounds(this.width - 44, 6, 20, 20).build());
 	}
 }

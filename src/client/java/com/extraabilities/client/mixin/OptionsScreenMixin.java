@@ -7,7 +7,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import com.extraabilities.client.screen.TrollMenuScreen;
+import com.extraabilities.client.screen.ExtraMenuScreen;
 import com.extraabilities.client.ui.HiddenButtons;
 import com.extraabilities.client.ui.MenuAligner;
 
@@ -32,6 +32,6 @@ public abstract class OptionsScreenMixin extends Screen {
 			}
 		}
 		MenuAligner.alignOptions(this);
-		this.addRenderableWidget(Button.builder(Component.literal("Random stuff"), button -> this.minecraft.setScreen(new TrollMenuScreen(this))).bounds(this.width / 2 - 100, this.height - 52, 200, 20).build());
+		this.addRenderableWidget(Button.builder(Component.literal("ExtraAbilities"), button -> this.minecraft.setScreen(new ExtraMenuScreen(this))).bounds(this.width / 2 - 100, this.height - 52, 200, 20).build());
 	}
 }

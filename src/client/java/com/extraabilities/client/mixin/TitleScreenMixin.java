@@ -7,9 +7,12 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import com.extraabilities.client.screen.TrollMenuScreen;
+import com.extraabilities.client.config.ConfigStore;
+import com.extraabilities.client.features.ExtraFeatures;
+import com.extraabilities.client.screen.ExtraMenuScreen;
 import com.extraabilities.client.ui.HiddenButtons;
 import com.extraabilities.client.ui.MenuAligner;
+import com.extraabilities.features.FeatureList;
 
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
@@ -34,8 +37,14 @@ public abstract class TitleScreenMixin extends Screen {
 		MenuAligner.alignTitle(this);
 		int y = MenuAligner.titleExtraY(this);
 		int center = this.width / 2;
-		this.addRenderableWidget(Button.builder(Component.literal("50+ random things"), button -> this.minecraft.setScreen(new TrollMenuScreen(this))).bounds(center - 100, y, 200, 20).build());
-		this.addRenderableWidget(Button.builder(Component.literal("Free OP"), button -> this.minecraft.setScreen(new TrollMenuScreen(this))).bounds(center - 100, y + 24, 98, 20).build());
-		this.addRenderableWidget(Button.builder(Component.literal("Don't"), button -> this.minecraft.setScreen(new TrollMenuScreen(this))).bounds(center + 2, y + 24, 98, 20).build());
+		this.addRenderableWidget(Button.builder(Component.literal("ExtraAbilities"), button -> this.minecraft.setScreen(new ExtraMenuScreen(this))).bounds(center - 100, y, 200, 20).build());
+		this.addRenderableWidget(Button.builder(Component.literal("Fullbright"), button -> {
+			FeatureList.set(ConfigStore.get(), "fullbright", !ConfigStore.get().fullbright);
+			ExtraFeatures.sync();
+		}).bounds(center - 100, y + 24, 98, 20).build());
+		this.addRenderableWidget(Button.builder(Component.literal("HUD"), button -> {
+			FeatureList.set(ConfigStore.get(), "hudEnabled", !ConfigStore.get().hudEnabled);
+			ConfigStore.save();
+		}).bounds(center + 2, y + 24, 98, 20).build());
 	}
 }

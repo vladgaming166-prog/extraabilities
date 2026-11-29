@@ -13,9 +13,9 @@
 		"EntityRenderDispatcherMixin",
 		"BlockEntityRenderDispatcherMixin",
 		"AnimationStateMixin",
-		"VanillaButtonMixin$Title",
-		"VanillaButtonMixin$Multiplayer",
-		"VanillaButtonMixin$Options"
+		"TitleScreenMixin",
+		"JoinMultiplayerScreenMixin",
+		"OptionsScreenMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

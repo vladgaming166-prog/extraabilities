@@ -43,7 +43,7 @@ class ExtraAbilitiesTest {
 
 	@Test
 	void presetsStayInsideVanillaLimits(@TempDir Path dir) {
-		for (String name : new String[] {"LOW_END", "BALANCED", "HIGH_FPS", "EXTREME"}) {
+		for (String name : new String[] {"LOW_END", "BALANCED", "HIGH_FPS", "EXTREME", "ULTRA"}) {
 			ClientConfig config = new ClientConfig();
 			Presets.apply(config, name);
 			assertTrue(config.renderDistance >= 2 && config.renderDistance <= 32, name);
@@ -56,12 +56,18 @@ class ExtraAbilitiesTest {
 		}
 		ClientConfig balanced = new ClientConfig();
 		ClientConfig extreme = new ClientConfig();
+		ClientConfig ultra = new ClientConfig();
 		Presets.apply(balanced, "BALANCED");
 		Presets.apply(extreme, "EXTREME");
+		Presets.apply(ultra, "ULTRA");
 		assertTrue(extreme.renderDistance < balanced.renderDistance);
-		assertTrue(extreme.particleBudget < balanced.particleBudget);
+		assertTrue(ultra.renderDistance < extreme.renderDistance);
+		assertTrue(ultra.particleBudget < extreme.particleBudget);
+		assertEquals(2, ultra.renderDistance);
+		assertEquals(5, ultra.simulationDistance);
 		assertEquals("BALANCED", balanced.profile);
 		assertEquals("EXTREME", extreme.profile);
+		assertEquals("ULTRA", ultra.profile);
 		assertFalse(extreme.motionBlur);
 	}
 

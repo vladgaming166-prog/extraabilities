@@ -8,16 +8,14 @@
 		"OptionInstanceMixin",
 		"OptionsLoadMixin",
 		"ServerListMixin",
-		"ConnectScreenMixin",
-		"LoadingOverlayMixin",
 		"GuiMotionBlurMixin",
 		"ParticleEngineMixin",
 		"EntityRenderDispatcherMixin",
 		"BlockEntityRenderDispatcherMixin",
 		"AnimationStateMixin",
-		"DownloadedPackSourceMixin",
-		"JoinScreenAccess",
-		"OptionsScreenAccess"
+		"VanillaButtonMixin$Title",
+		"VanillaButtonMixin$Multiplayer",
+		"VanillaButtonMixin$Options"
 	],
 	"injectors": {
 		"defaultRequire": 1

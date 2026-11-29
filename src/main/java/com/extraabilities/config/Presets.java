@@ -10,6 +10,7 @@ public final class Presets {
 			case "LOW_END" -> lowEnd(config);
 			case "HIGH_FPS" -> highFps(config);
 			case "EXTREME" -> extreme(config);
+			case "ULTRA" -> ultra(config);
 			default -> balanced(config);
 		}
 		config.profile = name;
@@ -141,6 +142,45 @@ public final class Presets {
 		config.menuBlur = 0;
 		config.weatherRadius = 3;
 		config.cloudRange = 32;
+	}
+
+	private static void ultra(ClientConfig config) {
+		extreme(config);
+		config.profile = "ULTRA";
+		config.optimizedRendering = true;
+		config.entityRendering = true;
+		config.chunkRendering = true;
+		config.particleOptimization = true;
+		config.animationOptimization = true;
+		config.memoryOptimization = true;
+		config.reducedBackground = true;
+		config.gpuOptimization = true;
+		config.cpuOptimization = true;
+		config.networkOptimization = true;
+		config.renderDistance = 2;
+		config.simulationDistance = 5;
+		config.maxFps = 260;
+		config.mipmapLevels = 0;
+		config.biomeBlend = 0;
+		config.entityDistance = 0.5;
+		config.entityCullDistance = 32;
+		config.particleBudget = 12;
+		config.animationStride = 4;
+		config.particles = "MINIMAL";
+		config.clouds = "OFF";
+		config.ambientOcclusion = false;
+		config.vsync = false;
+		config.shadows = false;
+		config.vignette = false;
+		config.cutoutLeaves = false;
+		config.improvedTransparency = false;
+		config.prioritizeNearby = true;
+		config.fastFiltering = true;
+		config.anisotropy = 1;
+		config.menuBlur = 0;
+		config.weatherRadius = 3;
+		config.cloudRange = 2;
+		config.motionBlur = false;
 	}
 
 	private static int clamp(int value, int min, int max) {

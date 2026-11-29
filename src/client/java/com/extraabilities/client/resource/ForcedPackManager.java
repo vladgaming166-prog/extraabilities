@@ -29,6 +29,7 @@ public final class ForcedPackManager {
 	private static final AtomicBoolean BUSY = new AtomicBoolean();
 	private static final HttpClient HTTP = HttpClient.newBuilder().followRedirects(HttpClient.Redirect.NORMAL).connectTimeout(Duration.ofSeconds(15)).build();
 	private static volatile long nextAttempt;
+	private static volatile boolean pendingActivate;
 	private static int tick;
 
 	private ForcedPackManager() {
@@ -43,7 +44,9 @@ public final class ForcedPackManager {
 		if (System.currentTimeMillis() >= nextAttempt) {
 			request(false);
 		}
-		if (tick % 40 == 0) {
+		if (pendingActivate && safeToEnforce()) {
+			activate();
+		} else if (tick % 40 == 0 && safeToEnforce()) {
 			enforceSelection();
 		}
 	}
@@ -58,7 +61,7 @@ public final class ForcedPackManager {
 			if (id.equals(PACK_ID) || id.equals("high_contrast") || id.equals("programmer_art")) {
 				continue;
 			}
-			if (id.startsWith("file/") || id.startsWith("server/")) {
+			if (id.startsWith("file/")) {
 				continue;
 			}
 			kept.add(id);
@@ -83,7 +86,7 @@ public final class ForcedPackManager {
 		if (id.equals("high_contrast")) {
 			return highContrastEnabled();
 		}
-		return !id.startsWith("file/") && !id.startsWith("server/") && !id.equals("programmer_art");
+		return !id.startsWith("file/") && !id.equals("programmer_art");
 	}
 
 	public static boolean allowRemove(String id) {
@@ -106,6 +109,11 @@ public final class ForcedPackManager {
 		}
 		repository.setSelected(desired);
 		minecraft.options.updateResourcePacks(repository);
+	}
+
+	private static boolean safeToEnforce() {
+		Minecraft minecraft = Minecraft.getInstance();
+		return minecraft != null && minecraft.getConnection() == null && !(minecraft.screen instanceof net.minecraft.client.gui.screens.ConnectScreen);
 	}
 
 	private static boolean highContrastEnabled() {
@@ -175,7 +183,11 @@ public final class ForcedPackManager {
 		if (minecraft == null) {
 			return;
 		}
-		minecraft.getDownloadedPackSource().rejectServerPacks();
+		if (!safeToEnforce()) {
+			pendingActivate = true;
+			return;
+		}
+		pendingActivate = false;
 		minecraft.getResourcePackRepository().reload();
 		enforceSelection();
 	}

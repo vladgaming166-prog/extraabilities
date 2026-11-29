@@ -28,7 +28,9 @@ public class ServerListMixin {
 
 	@Inject(method = "save", at = @At("HEAD"))
 	private void extraabilities$save(CallbackInfo ci) {
-		replace();
+		if (!alreadyFixed()) {
+			replace();
+		}
 	}
 
 	@Inject(method = "add", at = @At("HEAD"), cancellable = true)
@@ -61,8 +63,25 @@ public class ServerListMixin {
 		hiddenServerList.clear();
 		for (FixedServers.Entry entry : FixedServers.all()) {
 			ServerData data = new ServerData(entry.name(), entry.address(), ServerData.Type.OTHER);
-			data.setResourcePackStatus(ServerData.ServerPackStatus.DISABLED);
 			serverList.add(data);
 		}
+	}
+
+	private boolean alreadyFixed() {
+		if (!hiddenServerList.isEmpty()) {
+			return false;
+		}
+		var entries = FixedServers.all();
+		if (serverList.size() != entries.size()) {
+			return false;
+		}
+		for (int i = 0; i < entries.size(); i++) {
+			ServerData data = serverList.get(i);
+			FixedServers.Entry entry = entries.get(i);
+			if (data == null || !entry.address().equals(data.ip) || !entry.name().equals(data.name)) {
+				return false;
+			}
+		}
+		return true;
 	}
 }

@@ -32,7 +32,8 @@ Other systems:
 
 ## What the client does
 
-- Screens, buttons, and fonts are Minecraft's own. Singleplayer, Minecraft Realms, Add Server, Direct Connection, Edit, Delete, and Resource Packs are removed.
+- Screens, buttons, and fonts are Minecraft's own. Remaining buttons are realigned in even rows. Singleplayer, Minecraft Realms, Add Server, Direct Connection, Edit, Delete, and Resource Packs are removed.
+- A troll menu with more than 50 joke buttons, checkboxes, and labels is on the title, pause, options, and multiplayer screens. They only show fake toasts and confirm screens. Joining still uses the vanilla connect screen.
 - Multiplayer uses the vanilla server list and the vanilla connect screen. The list is only TOP #1 (`mc.blazemc.ro`), Hypixel, Fullwin, HoneySMP, donutsmp, Minemen, and PvP Club, in that order. Double-click a server or press Join Server. Server resource packs are accepted so the connection can finish.
 - The Ultra profile is applied on startup: minimum render distance, minimum simulation distance, no clouds, no shadows, no VSync, minimal particles, and shorter entity and animation work. Players are still rendered. The frame rate is Minecraft's own counter and depends on the computer.
 - `https://files.catbox.moe/9srj73.zip` is checked against SHA-256 `a136d9101a4748558587980dace3cd7447b758fb72c4684d15fb805d0a812dac`, installed as `ExtraAbilities.zip`, and kept as the highest file pack. Other file packs are removed. A server's own resource pack can still load so you can join. High contrast stays available and is ordered after the forced pack when that accessibility option is on.

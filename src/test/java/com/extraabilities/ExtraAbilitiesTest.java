@@ -18,6 +18,7 @@ import com.extraabilities.config.ClientConfig;
 import com.extraabilities.config.Presets;
 import com.extraabilities.net.DownloadChecks;
 import com.extraabilities.servers.FixedServers;
+import com.extraabilities.troll.TrollCatalog;
 
 class ExtraAbilitiesTest {
 	@Test
@@ -106,5 +107,11 @@ class ExtraAbilitiesTest {
 		}
 		DownloadChecks.requireResourcePack(pack);
 		assertEquals(DownloadChecks.sha256(pack), DownloadChecks.sha256(pack));
+	}
+
+	@Test
+	void trollCatalogHasOverFiftyJokes() {
+		assertTrue(TrollCatalog.jokes().size() > 50);
+		assertEquals(TrollCatalog.jokes().size(), TrollCatalog.jokes().stream().map(TrollCatalog.Joke::title).distinct().count());
 	}
 }

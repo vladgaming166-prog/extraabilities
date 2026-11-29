@@ -15,7 +15,8 @@
 		"AnimationStateMixin",
 		"TitleScreenMixin",
 		"JoinMultiplayerScreenMixin",
-		"OptionsScreenMixin"
+		"OptionsScreenMixin",
+		"PauseScreenMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

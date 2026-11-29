@@ -7,9 +7,12 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import com.extraabilities.client.screen.TrollMenuScreen;
 import com.extraabilities.client.ui.HiddenButtons;
+import com.extraabilities.client.ui.MenuAligner;
 
 import net.minecraft.client.gui.components.AbstractWidget;
+import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.options.OptionsScreen;
@@ -22,11 +25,13 @@ public abstract class OptionsScreenMixin extends Screen {
 	}
 
 	@Inject(method = "init", at = @At("RETURN"))
-	private void extraabilities$hideButtons(CallbackInfo ci) {
+	private void extraabilities$hideAndAlign(CallbackInfo ci) {
 		for (GuiEventListener child : List.copyOf(this.children())) {
 			if (child instanceof AbstractWidget widget && HiddenButtons.matches(widget.getMessage(), "options.resourcepack")) {
 				this.removeWidget(widget);
 			}
 		}
+		MenuAligner.alignOptions(this);
+		this.addRenderableWidget(Button.builder(Component.literal("Random stuff"), button -> this.minecraft.setScreen(new TrollMenuScreen(this))).bounds(this.width / 2 - 100, this.height - 52, 200, 20).build());
 	}
 }
